@@ -1,57 +1,101 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Valentine ♥️</title>
+  <title>Valentine Interactive ♥️</title>
   <style>
     body {
-      text-align: center;
       font-family: Arial, sans-serif;
       background-color: #ffe6ea;
-      margin-top: 100px;
+      text-align: center;
+      margin-top: 50px;
     }
-    button {
-      font-size: 22px;
+    #question {
+      font-size: 28px;
+      color: #ff3366;
+      margin-bottom: 30px;
+    }
+    .choiceBtn {
+      font-size: 20px;
       padding: 12px 25px;
-      margin: 20px;
-      cursor: pointer;
+      margin: 10px;
       border-radius: 10px;
       border: none;
+      cursor: pointer;
     }
-    #yes {
-      background-color: #ff4d6d;
-      color: white;
+    .choiceBtn:hover {
+      opacity: 0.8;
     }
-    #no {
-      position: absolute;
-      background-color: #cccccc;
+    #description {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #ff4d6d;
     }
   </style>
 </head>
 <body>
 
-<h1>Will you be my Valentine? ♥️</h1>
+<h1>Сайн уу? Гүнж ээ! 😇</h1>
 
-<button id="yes" onclick="yes()">Yes ♥️</button>
-<button id="no" onmouseover="move()" onclick="sad()">No ☹️</button>
+<div id="question">Сайн уу?</div>
+
+<div id="choices">
+  <button class="choiceBtn" onclick="nextStep('сайн')">Сайн 😇</button>
+  <button class="choiceBtn" onclick="nextStep('муу')">Муу 😤</button>
+</div>
+
+<div id="description"></div>
 
 <script>
-  function yes() {
-    document.body.innerHTML =
-      "<h1>YAY!! ♥️🥰</h1><p>You made me so happy 💕</p>";
+let step = 0;
+
+function nextStep(choice) {
+  const q = document.getElementById("question");
+  const c = document.getElementById("choices");
+  const d = document.getElementById("description");
+
+  if(step === 0) {
+    q.innerText = "Тэгвэл чи надтай хамт асуултанд хариулах уу?";
+    c.innerHTML = `<button class="choiceBtn" onclick="nextStep('тэгье')">Тэгье ✨</button>
+                   <button class="choiceBtn" onclick="nextStep('үгүй')">Үгүй 🫣</button>`;
+  } else if(step === 1) {
+    if(choice === "тэгье") {
+      q.innerText = "Бэлэн үү?";
+      c.innerHTML = `<button class="choiceBtn" onclick="nextStep('бэлэн')">Бэлэн</button>
+                     <button class="choiceBtn" onclick="nextStep('үгүй')">Үгүй</button>`;
+    } else {
+      d.innerText = "Чи үгүй гэж хэллээ, гэхдээ дараа оролдоно шүү 😏";
+      c.innerHTML = <button class="choiceBtn" onclick="nextStep('тэгье')">Тэгье ✨</button>;
+    }
+  } else if(step === 2) {
+    if(choice === "бэлэн") {
+      q.innerText = "Яг бэлэн юм уу?";
+      c.innerHTML = `<button class="choiceBtn" onclick="nextStep('тиймээ')">Тиимээ!</button>
+                     <button class="choiceBtn" onclick="nextStep('үгүү')">Үгүү!</button>`;
+    } else {
+      d.innerText = "Бэлэн биш бол дахиад бэлдээрэй 😊";
+    }
+  } else if(step === 3) {
+    q.innerText = "Чи Энхтөгөлдөр хүүгийн Валентин болооч 😓🙏";
+    c.innerHTML = `<button class="choiceBtn" onclick="nextStep('тиим')">Тийм ❤️</button>
+                   <button class="choiceBtn" onclick="nextStep('үгүй')">Үгүй 😢</button>`;
+    d.innerText = "Хэрэв болвол гүнжээ баярлуулна гэсэн шүү! 🤫";
+  } else if(step === 4) {
+    if(choice === "тиим") {
+      q.innerText = "Чамд маш их баярлалаа! 😊";
+      c.innerHTML = <button class="choiceBtn" onclick="nextStep('дуусга')">За 💖</button>;
+      d.innerText = "Энэ сайхан хариултаа бамбруушдаа хэлээрэй! 😘";
+    } else {
+      q.innerText = "Өө, яахав дээ 😔";
+      c.innerHTML = <button class="choiceBtn" onclick="nextStep('дуусга')">За 💖</button>;
+    }
+  } else if(step === 5 || choice === "дуусга") {
+    q.innerText = "Хайртай шүү! 😘🥰♥️";
+    c.innerHTML = "";
+    d.innerText = "";
   }
 
-  function sad() {
-    document.body.innerHTML =
-      "<h1>☹️🥺</h1><p>Pleaseee? One more chance ♥️</p>";
-  }
-
-  function move() {
-    const x = Math.random() * (window.innerWidth - 120);
-    const y = Math.random() * (window.innerHeight - 120);
-    const noBtn = document.getElementById("no");
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
-  }
+  step++;
+}
 </script>
 
 </body>
